@@ -198,10 +198,11 @@ docker compose build --pull --no-cache
 ```
 
 `.env` is excluded from Git and the Docker build context. Runtime major versions
-are selected in the Dockerfile and Compose defaults; change the image setting
-in `.env` to use a different compatible version. Java's Maven and Gradle versions
-can also be configured there. Use project dependency files and lockfiles for
-application reproducibility.
+are selected in the Dockerfile and Compose defaults. Values already set in
+`.env` take precedence over new defaults. To adopt an updated default, update
+or remove the corresponding image or tool version override. Java's Maven and
+Gradle versions can also be configured there. Use project dependency files and
+lockfiles for application reproducibility.
 
 `docker compose down --volumes` removes persistent editor settings and caches.
 Source files in the host `src/` folder remain. Unmounted container files,
@@ -256,6 +257,12 @@ For MySQL/PostgreSQL/MongoDB, credentials are initialized only for fresh data vo
 Editing `.env` does not rotate existing credentials. SQL Server and RabbitMQ
 launch scripts synchronize developer credentials; Redis reads them at startup. Service READMEs
 explain password changes, persistence, connection details, and SQL Server setup.
+
+To refresh an existing database, messaging, or emulator stack that uses
+prebuilt images, run `docker compose pull` from its folder, then rerun its
+normal `./start.sh` command. Review the upstream upgrade notes before refreshing
+services with existing data. Azure SQL Edge uses a local build, so refresh it
+with `docker compose build --pull` before rerunning `./start.sh`.
 
 ## Local cloud emulators
 

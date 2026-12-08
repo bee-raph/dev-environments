@@ -46,6 +46,7 @@ ENV HOME=/home/developer \
 ARG EF_VERSION=11.*
 RUN dotnet tool install dotnet-ef --tool-path /opt/dotnet-tools --version "${EF_VERSION}" \
     && dotnet tool install dotnet-outdated-tool --tool-path /opt/dotnet-tools --allow-roll-forward \
+    && dotnet tool install dotnet-counters --tool-path /opt/dotnet-tools --allow-roll-forward \
     && mkdir -p /opt/editor-extensions /workspace/src \
        /home/developer/.local/share/code-server /home/developer/.nuget/packages \
        /home/developer/.npm /home/developer/.config \

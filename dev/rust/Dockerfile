@@ -31,6 +31,15 @@ ENV HOME=/home/developer \
     RUSTUP_HOME=/usr/local/rustup \
     PATH=/home/developer/.local/bin:/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN rustup component add rustfmt clippy rust-src rust-analyzer
+# Use standalone binaries so installing nextest does not compile its dependency tree.
+RUN case "$(dpkg --print-architecture)" in \
+        amd64) nextest_platform=linux-musl ;; \
+        arm64) nextest_platform=linux-arm-musl ;; \
+        *) echo 'cargo-nextest requires Linux amd64 or arm64 in this image.' >&2; exit 1 ;; \
+    esac \
+    && curl --retry 3 -fsSL "https://get.nexte.st/0.9/${nextest_platform}" -o /tmp/cargo-nextest.tar.gz \
+    && tar -xzf /tmp/cargo-nextest.tar.gz -C /usr/local/bin cargo-nextest \
+    && rm /tmp/cargo-nextest.tar.gz
 RUN mkdir -p /opt/editor-extensions /workspace/src /home/developer/.local/share/code-server \
     /home/developer/.config/git /home/developer/.cargo/registry /home/developer/.cargo/git \
     && mkdir -p /home/developer/.cache/pip /home/developer/.cache/uv \
@@ -38,6 +47,7 @@ RUN mkdir -p /opt/editor-extensions /workspace/src /home/developer/.local/share/
 RUN chown -R developer:developer /usr/local/rustup
 USER developer
 RUN python --version && python3 -m pip --version && uv --version && uvx --version
+RUN cargo nextest --version
 # Install OpenCode's native CLI alongside the other terminal coding tools.
 RUN curl -fsSL https://opencode.ai/v2/install -o /tmp/install-opencode.sh \
     && bash /tmp/install-opencode.sh --no-modify-path \

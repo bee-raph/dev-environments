@@ -39,8 +39,8 @@ ENV HOME=/home/developer \
     GIT_CONFIG_GLOBAL=/home/developer/.config/git/config \
     GRADLE_USER_HOME=/home/developer/.gradle \
     PATH=/home/developer/.local/bin:/opt/maven/bin:/opt/gradle/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-ARG MAVEN_VERSION=3.9.16
-ARG GRADLE_VERSION=9.8.1
+ARG MAVEN_VERSION=3.10.2
+ARG GRADLE_VERSION=9.9.3
 RUN curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/${MAVEN_VERSION}/apache-maven-${MAVEN_VERSION}-bin.tar.gz" -o /tmp/maven.tar.gz \
     && tar -xzf /tmp/maven.tar.gz -C /opt \
     && ln -s /opt/apache-maven-${MAVEN_VERSION} /opt/maven \

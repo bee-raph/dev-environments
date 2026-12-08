@@ -70,6 +70,22 @@ The compile-commands symlink lets clangd find CMake's compilation database. Cona
 
 The frontend port maps host 5179 to container 5173. Node.js/npm are not bundled in this stack; install any additional frontend tooling explicitly before using a Vite workflow.
 
+## Unit tests with GoogleTest
+
+The image includes GoogleTest development libraries. In a CMake project with a
+`tests/example_test.cpp` source file, add the following to register the tests.
+
+```cmake
+enable_testing()
+find_package(GTest CONFIG REQUIRED)
+add_executable(unit_tests tests/example_test.cpp)
+target_link_libraries(unit_tests PRIVATE GTest::gtest_main)
+include(GoogleTest)
+gtest_discover_tests(unit_tests)
+```
+
+After configuring and building, run `ctest --test-dir build --output-on-failure`.
+
 ## Source, configuration and persistence
 
 Keep your application repository in this folder's `src/`; it is mounted at `/workspace/src`. Git commits made inside that application repository belong to it. Other arbitrary host folders are not automatically mounted. Once attached to the container, VS Code's **Add Folder to Workspace** browses container paths; mount additional host folders explicitly if needed.

@@ -27,7 +27,9 @@ ENV HOME=/home/developer \
     PYTHONUNBUFFERED=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     PATH=/home/developer/.local/bin:/opt/devtools/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-RUN python -m venv /opt/devtools && /opt/devtools/bin/pip install --no-cache-dir --upgrade pip setuptools wheel pytest ruff mypy debugpy ipython build
+RUN python -m venv /opt/devtools \
+    && /opt/devtools/bin/pip install --no-cache-dir --upgrade \
+       pip setuptools wheel pytest pytest-cov ruff mypy debugpy ipython build
 RUN mkdir -p /opt/editor-extensions /workspace/src /home/developer/.local/share/code-server \
     /home/developer/.config/git /home/developer/.cache/pip /home/developer/.cache/uv \
     && chown -R developer:developer /home/developer /workspace /opt/editor-extensions

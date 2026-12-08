@@ -70,6 +70,15 @@ EF CLI is installed with the `10.*` version range in the Dockerfile; changing `D
 
 For an existing Vite project, use `npm run dev -- --host 0.0.0.0 --port 5173` and visit http://localhost:5173.
 
+## Test coverage
+
+From a test project or a solution directory, use the bundled `dotnet-coverage`
+tool to run the tests and write a Cobertura report.
+
+```sh
+dotnet-coverage collect --output-format cobertura --output coverage.cobertura.xml "dotnet test"
+```
+
 ## Source, configuration and persistence
 
 Keep your application repository in this folder's `src/`; it is mounted at `/workspace/src`. Git commits made inside that application repository belong to it. Other arbitrary host folders are not automatically mounted. Once attached to the container, VS Code's **Add Folder to Workspace** browses container paths; mount additional host folders explicitly if needed.

@@ -7,8 +7,8 @@ services:
         dev_common: ../common
       args:
         JAVA_IMAGE: ${JAVA_IMAGE:-eclipse-temurin:27-jdk}
-        MAVEN_VERSION: ${MAVEN_VERSION:-3.9.16}
-        GRADLE_VERSION: ${GRADLE_VERSION:-9.8.1}
+        MAVEN_VERSION: ${MAVEN_VERSION:-3.10.2}
+        GRADLE_VERSION: ${GRADLE_VERSION:-9.9.3}
         DEV_UID: ${DEV_UID:-1000}
         DEV_GID: ${DEV_GID:-1000}
     ports:

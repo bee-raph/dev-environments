@@ -3,7 +3,7 @@ FROM ${BASE_IMAGE}
 USER root
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates curl wget git git-lfs openssh-client bash bash-completion jq ripgrep unzip zip build-essential procps less nano sqlite3 tini gcc g++ clang clangd clang-format clang-tidy gdb lldb cmake ninja-build pkg-config ccache valgrind autoconf automake libtool libssl-dev \
-    python3-full python3-dev python3-pip python-is-python3 \
+    python3-full python3-dev python3-pip python-is-python3 libgtest-dev \
     && git lfs install --system && rm -rf /var/lib/apt/lists/*
 RUN curl -fsSL https://code-server.dev/install.sh -o /tmp/install-code-server.sh \
     && sh /tmp/install-code-server.sh && rm /tmp/install-code-server.sh

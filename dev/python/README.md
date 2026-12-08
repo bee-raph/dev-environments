@@ -2,7 +2,7 @@
 
 ## Tools and defaults
 
-Python 3.14 from the full official image; pip, venv, setuptools, wheel, uv/uvx, pytest, Ruff, mypy, debugpy, IPython and build. Python tools live in `/opt/devtools`; project packages belong in project virtual environments.
+Python 3.14 from the full official image; pip, venv, setuptools, wheel, uv/uvx, pytest, pytest-cov, Ruff, mypy, debugpy, IPython and build. Python tools live in `/opt/devtools`; project packages belong in project virtual environments.
 
 Base image: `BASE_IMAGE=python:3.14-bookworm`. These are the configured defaults, not a claim that the versions are the latest releases. `.env` can override supported image/port settings; inspect the actual container with the tools' version commands.
 
@@ -62,8 +62,8 @@ Run project commands from the container terminal under `/workspace/src`:
 # New uv-managed project:
 uv init myapp
 cd myapp
-uv add --dev pytest ruff mypy
-uv run pytest
+uv add --dev pytest pytest-cov ruff mypy
+uv run pytest --cov=. --cov-report=term-missing
 # Existing pip-managed project:
 python -m venv .venv
 . .venv/bin/activate

@@ -32,7 +32,8 @@ ENV HOME=/home/developer \
     PATH=/home/developer/.local/bin:/opt/go-tools:/usr/local/go/bin:/home/developer/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN GOBIN=/opt/go-tools go install golang.org/x/tools/gopls@latest \
     && GOBIN=/opt/go-tools go install github.com/go-delve/delve/cmd/dlv@latest \
-    && GOBIN=/opt/go-tools go install honnef.co/go/tools/cmd/staticcheck@latest
+    && GOBIN=/opt/go-tools go install honnef.co/go/tools/cmd/staticcheck@latest \
+    && GOBIN=/opt/go-tools go install golang.org/x/vuln/cmd/govulncheck@latest
 RUN mkdir -p /opt/editor-extensions /workspace/src /home/developer/.local/share/code-server \
     /home/developer/.config/git /home/developer/go/pkg/mod /home/developer/.cache/go-build \
     && mkdir -p /home/developer/.cache/pip /home/developer/.cache/uv \

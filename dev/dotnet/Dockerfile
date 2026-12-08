@@ -45,6 +45,7 @@ ENV HOME=/home/developer \
     PATH=/home/developer/.local/bin:/opt/dotnet-tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 RUN dotnet tool install dotnet-ef --tool-path /opt/dotnet-tools --version '10.*' \
     && dotnet tool install dotnet-outdated-tool --tool-path /opt/dotnet-tools \
+    && dotnet tool install dotnet-coverage --tool-path /opt/dotnet-tools --allow-roll-forward \
     && mkdir -p /opt/editor-extensions /workspace/src \
        /home/developer/.local/share/code-server /home/developer/.nuget/packages \
        /home/developer/.npm /home/developer/.config \

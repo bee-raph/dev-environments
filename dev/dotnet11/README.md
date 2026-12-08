@@ -70,6 +70,16 @@ dotnet watch --non-interactive run --no-launch-profile --urls http://0.0.0.0:500
 
 For an existing Vite project, use `npm run dev -- --host 0.0.0.0 --port 5173` and visit http://localhost:5180.
 
+## Live runtime metrics
+
+While an application is running in the container, use `dotnet-counters ps` to
+find its process ID. Replace `1234` below with that ID to monitor runtime metrics
+such as CPU usage, allocations, and garbage collections.
+
+```sh
+dotnet-counters monitor --process-id 1234 --counters System.Runtime
+```
+
 ## Source, configuration and persistence
 
 Keep your application repository in this folder's `src/`; it is mounted at `/workspace/src`. Git commits made inside that application repository belong to it. Other arbitrary host folders are not automatically mounted. Once attached to the container, VS Code's **Add Folder to Workspace** browses container paths; mount additional host folders explicitly if needed.

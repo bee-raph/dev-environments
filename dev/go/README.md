@@ -2,7 +2,7 @@
 
 ## Tools and defaults
 
-Go 1.27, gopls, Delve, Staticcheck, GDB and native build dependencies. Preinstalled Go tools live in `/opt/go-tools`; `SYS_PTRACE` is enabled for debugging.
+Go 1.27, gopls, Delve, Staticcheck, govulncheck, GDB and native build dependencies. Preinstalled Go tools live in `/opt/go-tools`; `SYS_PTRACE` is enabled for debugging.
 
 Base image: `BASE_IMAGE=golang:1.27-bookworm`. These are the configured defaults, not a claim that the versions are the latest releases. `.env` can override supported image/port settings; inspect the actual container with the tools' version commands.
 
@@ -69,6 +69,12 @@ go run .
 Use `go mod init example.com/myapp` when starting a new module. Go tools installed manually under `$GOPATH/bin` are not in a mounted volume and are lost on container replacement; the Dockerfile reinstalls the tools it declares.
 
 The frontend port maps host 5177 to container 5173. Node.js/npm are not bundled in this stack; install any additional frontend tooling explicitly before using a Vite workflow.
+
+## Check Go dependencies for known vulnerabilities
+
+From the module root, run `govulncheck ./...` to scan your packages and their
+dependencies for known vulnerabilities. The scan uses the Go vulnerability
+database.
 
 ## Source, configuration and persistence
 

@@ -71,6 +71,16 @@ Project `rust-toolchain.toml` files can select additional toolchains. Downloaded
 
 The frontend port maps host 5176 to container 5173. Node.js/npm are not bundled in this stack; install any additional frontend tooling explicitly before using a Vite workflow.
 
+## Run tests with nextest
+
+The image includes `cargo-nextest`. From a Cargo workspace, run unit and
+integration tests with nextest and run documentation tests with Cargo.
+
+```sh
+cargo nextest run --workspace
+cargo test --workspace --doc
+```
+
 ## Source, configuration and persistence
 
 Keep your application repository in this folder's `src/`; it is mounted at `/workspace/src`. Git commits made inside that application repository belong to it. Other arbitrary host folders are not automatically mounted. Once attached to the container, VS Code's **Add Folder to Workspace** browses container paths; mount additional host folders explicitly if needed.

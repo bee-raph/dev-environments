@@ -68,6 +68,25 @@ PORT=8000 npm run dev
 
 For an existing Vite project, use `npm run dev -- --host 0.0.0.0 --port 5173` and visit http://localhost:5178.
 
+## TypeScript tests with Vitest
+
+The [Vitest starter](examples/vitest) includes a sample TypeScript test and a
+project-local Vitest dependency. From `dev/nodejs` on the host, copy it to a new
+folder under `src/`.
+
+```sh
+cp -R examples/vitest src/vitest-demo
+```
+
+In the container terminal, install the dependency and run the test. Use
+`npm run test:watch` to rerun tests as files change.
+
+```sh
+cd /workspace/src/vitest-demo
+npm install
+npm test
+```
+
 ## Source, configuration and persistence
 
 Keep your application repository in this folder's `src/`; it is mounted at `/workspace/src`. Git commits made inside that application repository belong to it. Other arbitrary host folders are not automatically mounted. Once attached to the container, VS Code's **Add Folder to Workspace** browses container paths; mount additional host folders explicitly if needed.

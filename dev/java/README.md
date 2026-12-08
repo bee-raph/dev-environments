@@ -2,7 +2,7 @@
 
 ## Tools and defaults
 
-Eclipse Temurin JDK 27, javac, JShell, Javadoc and JVM diagnostics; Maven 3.9.16; Gradle 9.8.1; Node.js 24, npm and npx.
+Eclipse Temurin JDK 27, javac, JShell, Javadoc and JVM diagnostics; Maven 3.10.2; Gradle 9.9.3; Node.js 24, npm and npx.
 
 Base image: `JAVA_IMAGE=eclipse-temurin:27-jdk`. These are the configured defaults, not a claim that the versions are the latest releases. `.env` can override supported image/port settings; inspect the actual container with the tools' version commands.
 
@@ -73,6 +73,23 @@ javac --version
 Compose supplies `SERVER_ADDRESS=0.0.0.0` and `SERVER_PORT=8081` for Spring Boot; other frameworks need equivalent settings. For JVM remote debugging, pass `-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005`. The host debug port defaults to 5005. Project framework dependencies and Maven/Gradle wrappers remain project-managed; use versions compatible with the selected JDK.
 
 For an existing Vite project, use `npm run dev -- --host 0.0.0.0 --port 5173` and visit http://localhost:5174.
+
+## JVM benchmarks with JMH
+
+The [JMH starter](examples/jmh) includes a Maven build and a parameterized
+benchmark. From `dev/java` on the host, copy it to a new folder under `src/`.
+
+```sh
+cp -R examples/jmh src/jmh-demo
+```
+
+In the container terminal, build the benchmark JAR and run a short sample.
+
+```sh
+cd /workspace/src/jmh-demo
+mvn package
+java -jar target/benchmarks.jar -wi 1 -i 1 -w 1s -r 1s -f 1
+```
 
 ## Source, configuration and persistence
 

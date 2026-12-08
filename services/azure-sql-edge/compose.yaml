@@ -6,7 +6,7 @@ services:
       context: .
       args:
         SERVICE_IMAGE: ${SERVICE_IMAGE:-mcr.microsoft.com/azure-sql-edge:latest}
-        SQLCMD_VERSION: ${SQLCMD_VERSION:-1.10.0}
+        SQLCMD_VERSION: ${SQLCMD_VERSION:-1.11.0}
     environment:
       ACCEPT_EULA: "Y"
       MSSQL_PID: Developer

@@ -2,7 +2,7 @@
 ARG SERVICE_IMAGE=mcr.microsoft.com/azure-sql-edge:latest
 FROM debian:bookworm-slim AS tools
 ARG TARGETARCH
-ARG SQLCMD_VERSION=1.10.0
+ARG SQLCMD_VERSION=1.11.0
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl bzip2 \
     && rm -rf /var/lib/apt/lists/*
 RUN mkdir -p /tools \
